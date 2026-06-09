@@ -1,0 +1,243 @@
+.fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--color-caribe-blue);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 174, 239, 0.4);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 174, 239, 0.7), 0 4px 15px rgba(0, 174, 239, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(0, 174, 239, 0), 0 4px 15px rgba(0, 174, 239, 0.4);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 174, 239, 0), 0 4px 15px rgba(0, 174, 239, 0.4);
+    }
+}
+
+.chatWindow {
+    position: fixed;
+    bottom: 7rem;
+    right: 2rem;
+    width: 350px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.header {
+    padding: 1rem;
+    background: var(--color-caribe-blue);
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.closeBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.closeBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.message {
+    padding: 0.8rem;
+    border-radius: 12px;
+    max-width: 80%;
+    font-size: 0.9rem;
+}
+
+.bot {
+    background: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.user {
+    background: var(--color-caribe-blue);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.thinking {
+    display: flex;
+    gap: 4px;
+    padding: 0.6rem 1rem !important;
+}
+
+.dot {
+    animation: wave 1.5s infinite;
+    font-size: 1.5rem;
+    line-height: 0.5;
+    font-weight: bold;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes wave {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-4px);
+    }
+}
+
+.inputArea {
+    padding: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.inputArea input {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.inputArea button {
+    background: var(--color-caribe-blue);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .chatWindow {
+        position: fixed;
+        width: 100%;
+        height: 100dvh;
+        /* Dynamic viewport height for mobile browsers */
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 0;
+        z-index: 2000;
+        /* Cover the FAB */
+    }
+
+    .fab {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 50px;
+        height: 50px;
+    }
+
+    .messages {
+        font-size: 1rem;
+        /* Better readability */
+    }
+
+    .inputArea input {
+        font-size: 16px;
+        /* Prevents iOS zoom on focus */
+    }
+}
+
+.avatarWrapper {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: white;
+    margin-right: 0.8rem;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fabAvatarWrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.fabAvatar {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}

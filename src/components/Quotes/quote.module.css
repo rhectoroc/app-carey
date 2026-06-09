@@ -1,0 +1,360 @@
+/* Glassmorphism Variables */
+.container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 20px;
+    position: relative;
+}
+
+/* Dark overlay for legibility */
+.container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    z-index: 0;
+}
+
+/* The Smart Modal */
+.modal {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 550px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 40px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* Hide scrollbar */
+}
+
+.modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Inputs & Form */
+.grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.inputGroup {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.2s;
+}
+
+.inputGroup:focus-within {
+    background: white;
+    box-shadow: 0 4px 20px rgba(31, 109, 140, 0.08);
+    border-color: #1F6D8C;
+}
+
+.label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.input,
+.select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #334155;
+    outline: none;
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Guest Counters */
+.guestRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.guestRow:last-child {
+    margin-bottom: 0;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 4px;
+    border-radius: 50px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.counterBtn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.counterBtn:hover {
+    background: #1F6D8C;
+    color: white;
+}
+
+/* Marquee & Upsell */
+.marqueeSection {
+    margin: 1.5rem -2rem;
+    /* Bleed to edges */
+    background: linear-gradient(90deg, #fffbeb, #ffffff);
+    border-top: 1px solid rgba(197, 160, 89, 0.1);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+    padding: 0.8rem 0;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.marqueeTrack {
+    display: flex;
+    white-space: nowrap;
+    gap: 3rem;
+}
+
+.marqueeText {
+    color: #1F6D8C;
+    /* Teal Blue */
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gold {
+    color: #C5A059;
+}
+
+/* Expanded Cards */
+.extrasContainer {
+    padding: 0 2rem;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.cardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 0;
+}
+
+.extraCard {
+    background: white;
+    border-radius: 16px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.extraCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+}
+
+.extraCard.selected {
+    border-color: #C5A059;
+    background: #fffbf0;
+}
+
+/* Footer (Total + CTA) */
+.footer {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.priceLabel {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.totalPrice {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1F6D8C;
+}
+
+.submitBtn {
+    background: #1F6D8C;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(31, 109, 140, 0.3);
+    transition: transform 0.2s;
+}
+
+.submitBtn:hover {
+    background: #164e63;
+    transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .modal {
+        border-radius: 32px 32px 0 0;
+        max-height: 92vh;
+        padding: 2rem 1.5rem 6rem;
+        margin-top: auto;
+        /* Push to bottom */
+    }
+
+    .container {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        border-radius: 30px 30px 0 0;
+        padding: 1.5rem 2rem;
+        z-index: 50;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Embedded Mode Overrides */
+.embeddedWrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: visible;
+    /* Let parent handle overflow */
+}
+
+/* Extras List View */
+.extrasList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0;
+}
+
+.extrasGroupTitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.extrasListItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.extrasListItem:hover {
+    background: #f8fafc;
+}
+
+.extrasListItem.selected {
+    background: #fffbf0;
+    border-color: #C5A059;
+}
+
+.extrasItemInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.extrasItemPrice {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
