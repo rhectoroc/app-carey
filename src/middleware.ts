@@ -2,15 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-    // Maintenance Mode Logic
-    // Set to true manually to force maintenance mode without depending on .env
-    const MAINTENANCE_MODE = true;
-    const isMaintenancePath = request.nextUrl.pathname === '/maintenance';
     const isAdminPath = request.nextUrl.pathname.startsWith('/admin');
-
-    if (MAINTENANCE_MODE && !isAdminPath && !isMaintenancePath) {
-        return NextResponse.redirect(new URL('/maintenance', request.url));
-    }
 
     // Admin Auth Logic
     if (isAdminPath) {
