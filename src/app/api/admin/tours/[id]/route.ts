@@ -22,7 +22,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         const values = [name, slug, description, price, duration, destination_id, image_url, JSON.stringify(included || []), is_featured, is_promotion, price_valid_until, price_child, price_infant, JSON.stringify(tags || []), JSON.stringify(gallery || []), type || 'Aventura', stars || 5, id];
 
         if (user.role !== 'administrador') {
-            sql += ' AND created_by = $17';
+            sql += ' AND created_by = $19';
             values.push(user.id);
         }
 

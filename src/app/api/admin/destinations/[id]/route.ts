@@ -23,7 +23,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
         // RBAC: Non-admin can only update their own
         if (user.role !== 'administrador') {
-            sql += ' AND created_by = $10';
+            sql += ' AND created_by = $11';
             values.push(user.id);
         }
 
